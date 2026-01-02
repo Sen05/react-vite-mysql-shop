@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import axios from "axios";
 import type { Product } from "../types";
 import { useNavigate } from "react-router-dom";
@@ -7,11 +7,9 @@ function Home() {
   const [products, setProducts] = useState<Product[]>([]);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    axios.get<Product[]>("http://localhost:3001/products").then((res) => {
-      setProducts(res.data);
-    });
-  }, []);
+  axios.get<Product[]>("http://localhost:3001/products").then((res) => {
+    setProducts(res.data);
+  });
 
   const addToCart = (product: Product) => {
     const cart: Product[] = JSON.parse(localStorage.getItem("cart") || "[]");
